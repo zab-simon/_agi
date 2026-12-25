@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>kill burnout</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Shippori+Mincho:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c3e8d7,#07322d);--deep:light-dark(#a5d9c4,#0b4039);--ink:light-dark(#07382f,#e2f6ec);--soft:light-dark(#1f5e50,#a4d3c1);--line:light-dark(#2d7f6c,#5fae97);--sun:light-dark(#ffb27d,#d9774a);--sunink:light-dark(#4a1d05,#fff3ea);--ki:light-dark(#fff3dc,#f7dcae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.han{font-family:"Shippori Mincho","Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif;font-weight:500}
+section{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#map{position:relative;background:var(--deep);border-bottom:1px solid var(--line);padding-block:18px;min-height:100svh;display:grid;align-items:center}
+#map>div{--f:max(12px,min(1.56vw,calc((100svh - 44px)/38)));width:100%;max-width:1500px;margin:auto;align-items:center;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+#flow{display:grid;justify-items:center;font-size:var(--f);line-height:1.35;text-align:center}
+#flow p{margin:0}
+.a{color:var(--line);font-size:1.1em;line-height:1.15;animation:bob 3s ease-in-out infinite}
+.a.u{animation-direction:reverse}
+@keyframes bob{50%{transform:translateY(2px)}}
+i{font-style:normal;color:var(--line);padding:0 .12em}
+.n{display:inline-block;padding:.08em .6em;border-radius:22px;border:1px solid var(--line)}
+.m1{background:#ffc59b;color:#4a1d05;border-color:#ffc59b}.m2{background:#ffdf9e;color:#4a2f05;border-color:#ffdf9e}.m5{background:#8fd3e0;color:#06323b;border-color:#8fd3e0}
+.big{font-size:1.25em}
+#flow{justify-self:end;margin-right:calc(var(--f)*7 + 30px);order:1;width:max-content}
+.x{position:relative}.r{position:absolute;right:100%;top:50%;transform:translateY(-50%);white-space:pre}
+.l{position:absolute;left:100%;top:50%;width:max-content;display:grid;justify-items:center;transform:translateY(calc(-100% + .68em));margin-left:5.8em;font-weight:400}
+.l i{display:block;height:2.4em}
+.f{line-height:2}
+#mem{margin-right:2.6em}
+#ki{display:flex;align-items:center;gap:.15em;font-size:1.5em}
+#ki .han{font-size:calc(var(--f)*3.3);line-height:1.15;font-weight:500}
+#ki b:last-of-type{color:var(--sunink);background:var(--sun);border-radius:50%;padding:0 .16em}
+#acts{list-style:none;margin:0;padding:.45em 1.2em;border-radius:1.2em;text-align:left}
+#pyr{width:calc(var(--f)*17);height:auto;overflow:visible}
+#side{width:calc(var(--f)*17);margin-left:calc(var(--f)*1);align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--f)*1.2)}
+#iki{flex:none;width:max-content;display:grid;align-content:center;padding:.45em 1.2em;border-radius:1.2em;font-size:var(--f);line-height:1.35;text-align:center}#iki p{margin:0;white-space:nowrap}#iki p+p{margin-top:.35em}#ikg{margin-left:2.6em}
+#pyr text{text-anchor:middle;font-size:21px}#pyr .t{font-size:27px;font-weight:600}
+#links{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.1;pointer-events:none}
+#links path{stroke-dasharray:5 5;animation:run 14s linear infinite}
+#links .two{animation:run2 5s ease-in-out infinite alternate}
+@keyframes run2{to{stroke-dashoffset:-150}}
+@media(max-width:1100px){.l{margin-left:3.2em}.l i{height:2em}.f{line-height:3.4}}
+@media(max-width:680px){#map>div{grid-template-columns:minmax(0,1fr)}#flow{order:-1;margin-right:calc(var(--f)*4.3 + 30px);margin-bottom:22px}#side{gap:16px;margin:0}#iki{font-size:14px}#mem{margin-right:2.5em}#flow p{white-space:nowrap}#map>div{--f:max(9.5px,min(2.5vw,calc((100svh - 44px)/38)))}#pyr{width:min(76%,300px)}#side{width:auto}.f{line-height:4.2}.l i{height:2.7em}}
+@media(min-width:681px) and (max-width:1100px){#map>div{--f:max(11px,min(1.9vw,calc((100svh - 44px)/38)))}#flow{margin-right:calc(var(--f)*4.3 + 30px)}}
+</style>
+<section id="map"><div>
+<div id="flow">
+<p class="x"><span class="r"><span class="n" id="mem">memory</span><span class="n" id="imm">immunity</span> <svg role="img" aria-label="⭤" style="width:1.9em;height:.75em" viewBox="0 0 34 14" fill="none" stroke="var(--line)" stroke-width="1.6"><path d="M2 7H32M8 1L2 7l6 6M26 1l6 6-6 6"/></svg> </span><span class="n" id="kill">kill ложное лишнее</span></p>
+<p class="a f">↕</p>
+<p class="x"><span class="r"><span class="n m1" id="mission">mission</span> <i>→</i> <span class="n m2" id="id">id</span> <i>→</i> смысл <i>→</i> </span><b class="big" id="t">t</b><span class="l"><span class="n" id="ord">порядок=order</span><i role="img" aria-label="↕"></i><span id="raz">раздвигает</span></span></p>
+<p class="a">↓</p>
+<p>vectors<br><b class="big">objectives</b><br>space</p>
+<p class="a">↓</p>
+<p>накопление</p>
+<p class="a">↓</p>
+<p class="n">резерв=reserve</p>
+<p class="a">↓</p>
+<p class="x"><span class="r"><span class="n" id="deep">deep sleep</span> <i>→</i> </span>energy+<span id="pt">point</span></p>
+<p class="a">↓</p>
+<div id="ki"><i>→</i><b class="han">氣</b> = <b class="han">気</b><i>←</i></div>
+<p class="a u">↑</p>
+<p>циркулирует <b class="big">ТЕЧЁТ</b> свободно</p>
+<p class="a u">↑</p>
+<ul id="acts" class="m5"><li>• дышишь</li><li>• двигаешься</li><li>• спишь</li><li>• переключаешь внимание</li></ul>
+</div>
+<div id="side"><svg id="pyr" viewBox="0 0 440 690" role="img" aria-label="Миссия, Идентичность, Ценности, Навыки, Поведения, Окружение"></svg>
+<div id="iki" class="m5"><p><span class="n" id="lon">longevity</span><span class="n" id="ikg">икигай <span class="han">生き甲斐</span></span></p><p>= для чего просыпаются по утрам</p></div></div>
+</div><svg id="links" aria-hidden="true"></svg></section>
+
+<style>
+#top{position:relative;overflow:hidden;display:grid;gap:18px;justify-items:center}
+#sea{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line);stroke-width:1;opacity:.28}
+#sea path{stroke-dasharray:180 26;animation:run 16s linear infinite}
+@keyframes run{to{stroke-dashoffset:-412}}
+.w{position:relative;text-align:center;text-wrap:balance;max-width:1160px}
+.w button{font:inherit;color:var(--ink);background:none;border:0;border-radius:20px;min-height:38px;padding:4px 11px;cursor:pointer;animation:glow 25s linear infinite;animation-delay:calc(var(--i)*.25s)}
+@keyframes glow{0%,6%,100%{box-shadow:0 0 0 1.5px transparent}2.5%{box-shadow:0 0 0 1.5px var(--sun)}}
+.w button:hover{background:var(--deep)}
+.w button[aria-pressed=true]{background:var(--sun);color:var(--sunink);animation:none;font-weight:600}
+#core{position:relative;z-index:1;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 clamp(18px,4vw,48px);padding:clamp(18px,3vw,34px) clamp(24px,6vw,84px);background:var(--sun);color:var(--sunink);border-radius:999px}
+#core h1{font-size:clamp(25px,4.6vw,50px);line-height:1.14;font-weight:600;margin:0}
+#core h1 small{display:block;font-size:.6em;line-height:1.2}
+#core h1 span{display:block}
+#core .han{font-size:clamp(92px,17vw,196px);line-height:1}
+#pick{grid-column:1/-1;text-align:center;font-size:clamp(19px,2.4vw,28px);font-weight:600}
+#pick:empty{display:none}
+@media(max-width:600px){#sea{display:none}#core{order:-1;border-radius:44px}.w button{min-height:40px;padding:4px 9px}}
+</style>
+<section id="top">
+<svg id="sea" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="w" id="w1"></div>
+<div id="core"><h1><small>💎</small><span>kill burnout</span><span>kill расфокус</span><span>energy+point</span></h1><div class="han">気</div><output id="pick"></output></div>
+<div class="w" id="w2"></div>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i);
+const W="vitality, vigor, energy, renewal, recovery, restoration, rejuvenation, regeneration, revival, recharge, replenishment, refreshment, rest, sleep, repose, calm, serenity, tranquility, peace, balance, equilibrium, homeostasis, harmony, stability, steadiness, resilience, endurance, stamina, robustness, strength, fortitude, durability, longevity, healthspan, sustainability, wellbeing, wellness, health, wholeness, thriving, flourishing, bloom, growth, freshness, liveliness, aliveness, animation, spirit, spark, ignition, drive, zest, gusto, verve, enthusiasm, passion, inspiration, motivation, engagement, involvement, dedication, commitment, purpose, meaning, fulfillment, satisfaction, contentment, joy, delight, happiness, pleasure, play, curiosity, interest, wonder, hope, optimism, confidence, trust, connection, belonging, support, appreciation, recognition, autonomy, freedom, mastery, efficacy, accomplishment, flow, focus, clarity, presence, mindfulness, lightness, ease, spaciousness, moderation, rhythm, reserve".split(", ");
+const btn=(w,i)=>`<button aria-pressed="false" style="--i:${i}" data-w="${w}">${w}</button> `;
+$('w1').innerHTML=W.slice(0,50).map(btn).join('');
+$('w2').innerHTML=W.slice(50).map((w,i)=>btn(w,i+50)).join('');
+const pick=w=>{$('pick').textContent=w;document.querySelectorAll('.w button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));try{localStorage.setItem('pick',w)}catch(e){}};
+$('top').addEventListener('click',e=>{const b=e.target.closest('.w button');if(b)pick(b.dataset.w===$('pick').textContent?'':b.dataset.w)});
+try{const s=localStorage.getItem('pick');if(W.includes(s))pick(s)}catch(e){}
+$('sea').innerHTML=[...Array(15)].map((_,k)=>{const y=k*50,s=350-y,b=y+(s>=0?-1:1)*(110-Math.abs(s)*.25);return `<path vector-effect="non-scaling-stroke" d="M-20 ${y}C250 ${y} 330 ${b} 600 ${b}S950 ${y} 1220 ${y}"/>`}).join('');
+const L=[[10,195,'Миссия',[],'#ffc59b','#4a1d05'],[202,281,'Идентичность',[],'#ffdf9e','#4a2f05'],[288,376,'Ценности',['Почему это важно?'],'#e9efb0','#2f3a08'],[383,470,'Навыки',['Как? Каким образом?'],'#b9e6b4','#0f3d1c'],[477,564,'Поведения',['Что я делаю?'],'#8fd3e0','#06323b'],[571,680,'Окружение',['Кто/что меня окружает?','Где я? Кто рядом со мной?'],'#a9c4f0','#10264f']];
+const hw=y=>210*(y-10)/670;
+$('pyr').innerHTML=L.map(([a,b,t,q,f,c],i)=>`<path id="l${i}" fill="${f}" d="M${220-hw(a)} ${a}L${220+hw(a)} ${a}L${220+hw(b)} ${b}L${220-hw(b)} ${b}Z"/><g fill="${c}"><text class="t" ${i<2?`style="font-size:${i?19:22}px"`:''} x="220" y="${q.length?a+37:b-(i?14:12)}">${t}</text>${q.map((s,k)=>`<text x="220" y="${a+66+k*27}">${s}</text>`).join('')}</g>`).join('');
+const draw=()=>{$('iki').style.height=$('acts').offsetHeight+'px';const o=$('links').getBoundingClientRect(),P=$('pyr').getBoundingClientRect(),k=P.width/440;
+const edge=i=>{const y=(L[i][0]+L[i][1])/2;return[P.left-o.left+(220+hw(y))*k,P.top-o.top+y*k]};
+const R=e=>{const r=$(e).getBoundingClientRect();return{l:r.left-o.left,b:r.bottom-o.top,r:r.right-o.left,t:r.top-o.top,x:(r.left+r.right)/2-o.left,y:(r.top+r.bottom)/2-o.top}};
+const m=R('mission'),d=R('id'),a=R('acts'),A=edge(0),B=edge(1),C=edge(4);
+const I=R('imm'),M=R('mem'),D=R('deep'),wide=P.top-o.top<D.t,e=Math.min(6,(D.b-D.t)/4),q=12;
+if(wide&&o.width<1100)M.x=M.r-26*o.width/720;
+const s0=I.l+14,X=Math.max(m.l-14,M.x+12),g=I.b+12,down=(x,y)=>`V${y-q}Q${x} ${y} ${x+q} ${y}H${D.l-3}`;
+const T=R('pt'),Z=R('ord').r+28,u=I.t-13;
+const two=[[`M${s0} ${I.b+3}Q${s0} ${g} ${s0-8} ${g}H${X+8}Q${X} ${g} ${X} ${g+8}`+down(X,D.y-e),[s0,I.b+3,-90],[D.l-3,D.y-e,0]],
+[`M${M.x} ${M.b+3}`+down(M.x,D.y+e),[M.x,M.b+3,-90],[D.l-3,D.y+e,0]],
+[`M${M.r+3} ${M.y}H${I.l-3}`,[M.r+3,M.y,180],[I.l-3,M.y,0]],
+[`M${I.x} ${I.t-3}V${u+6}Q${I.x} ${u} ${I.x+6} ${u}H${Z-q}Q${Z} ${u} ${Z} ${u+q}V${T.y-q}Q${Z} ${T.y} ${Z-q} ${T.y}H${T.r+3}`,[I.x,I.t-3,90],[T.r+3,T.y,180]]];
+const fz=parseFloat(getComputedStyle($('flow')).fontSize),ti=R('t'),ra=R('raz'),oo=R('ord'),rt=ra.y-fz*.62;two.push([`M${ra.x} ${oo.b+3}V${rt}`,[ra.x,oo.b+3,-90],[ra.x,rt,90]]);two.push([`M${ti.r+4} ${ti.y}H${ra.l-4}`,[ti.r+4,ti.y,180],[ra.l-4,ti.y,0]]);
+const O=R('ord'),B0=R('iki'),lo=R('lon'),ox=Math.max(O.r+14,wide?0:B0.r+8),by=Math.max(a.b,B0.b)+13,bx=Math.max(6,B0.l-14);
+two.push([`M${O.r+3} ${O.y}H${ox-8}Q${ox} ${O.y} ${ox} ${O.y+8}V${by-q}Q${ox} ${by} ${ox-q} ${by}H${bx+q}Q${bx} ${by} ${bx} ${by-q}V${lo.y+8}Q${bx} ${lo.y} ${bx+8} ${lo.y}H${B0.l}`,[O.r+3,O.y,180]],[`M${B0.l} ${lo.y}H${lo.l-3}`,0,[lo.l-3,lo.y,0],'#06323b']);
+const N=R('lon'),K=R('ikg');two.push([`M${N.r+3} ${N.y}H${K.l-3}`,[N.r+3,N.y,180],[K.l-3,N.y,0],'#06323b']);
+const F=P.right-o.left,p=!wide?[]:[[`M${A}C${A[0]+60} ${A[1]} ${m.l-60} ${m.y} ${m.l-3} ${m.y}`,m.l-3,m.y,0],[`M${B}C${d.x} ${B[1]} ${d.x} ${B[1]} ${d.x} ${d.b+3}`,d.x,d.b+3,-90],[`M${C}C${F+90} ${C[1]} ${F} ${a.y} ${a.l-3} ${a.y}`,a.l-3,a.y,0]];
+const head=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${o.width<681?.6:1})"><polyline points="-8,-5 0,0 -8,5"/></g>`;
+$('links').innerHTML=two.map(([k,a,b,c])=>`<g${c?` stroke="${c}"`:''}><path class="two" d="${k}"/>`+(a?head(...a):'')+(b?head(...b):'')+'</g>').join('')+p.map(([s,x,y,r])=>`<path d="${s}"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${o.width<681?.6:1})"><polyline points="-8,-5 0,0 -8,5"/></g>`).join('')};
+const ro=new ResizeObserver(draw);ro.observe($('map'));document.fonts?.ready.then(draw);
+}</script>
+</body></html>
